@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#ffe6f0;
+  text-align:center;
+}
+
+.container{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1{ color:#ff4d88; }
+
+button{
+  padding:15px 25px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.yes{ background:#ff4d88; color:white; }
+.no{ background:#ddd; }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+  <h1>Antima… Will you be my Valentine? ❤️</h1>
+  <button class="yes" onclick="yesClick()">Yes 💕</button>
+  <button class="no" onclick="noClick()">No 🙈</button>
+</div>
+
+<div class="container" id="page2" style="display:none;">
+  <h1>Antima, you just made my world beautiful ❤️</h1>
+</div>
+
+<script>
+let i = 0;
+const msgs = [
+  "Are you sure? 😢",
+  "Soch lo Antima... 🙈",
+  "Please maan jao na ❤️",
+  "Itna bhi bura nahi hoon 😭"
+];
+
+function noClick(){
+  const noBtn = document.querySelector(".no");
+  const yesBtn = document.querySelector(".yes");
+
+  noBtn.textContent = msgs[i];
+  i = (i + 1) % msgs.length;
+
+  const size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize = (size * 1.3) + "px";
+}
+
+function yesClick(){
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+}
+</script>
+
+</body>
+</html>
